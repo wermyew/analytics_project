@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Похожие пользователи (LSH) · ds_learning_site{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1>Поиск похожих пользователей</h1>
+    <p class="lead">
+        Используем <strong>MinHash + LSH</strong>, чтобы быстро найти пользователей
+        с похожими корзинами (по совпадению купленных товаров), не перебирая всех со всеми.
+    </p>
+</section>
+
+<section class="section">
+    <h2>Как это работает</h2>
+    <ul>
+        <li>Собираем «профили»: какие товары купил каждый пользователь.</li>
+        <li>Считаем <strong>MinHash-подпись</strong> — 128 чисел, которые примерно равны
+            коэффициенту Жаккара (пересечение / объединение).</li>
+        <li><strong>LSH</strong> режет подпись на полосы (по 4 числа). Если у двух
+            пользователей совпала хотя бы одна полоса — они кандидаты.</li>
+        <li>Для кандидатов считаем <strong>точное сходство Жаккара</strong> и сортируем.</li>
+    </ul>
+</section>
+
+<section class="section">
+    <h2>Найти похожих</h2>
+    <div class="form-row">
+        <div class="form-field">
+            <label for="target-user">ID пользователя (user_id)</label>
+            <input type="text" id="target-user" value="1" placeholder="например, 1">
+        </div>
+        <button class="btn" id="run-lsh">Искать</button>
+    </div>
+    <p class="muted">
+        <em>Примечание:</em> пользователи с ID 1, 2, 3... в синтетическом датасете
+        часто имеют очень похожие корзины, поэтому Жаккар может быть высоким (0.5+).
+    </p>
+
+    <div id="lsh-error" class="error hidden"></div>
+    <div id="lsh-result" class="result hidden"></div>
+</section>
+
+<section class="section">
+    <h2>Бенчмарк: влияние ширины полосы</h2>
+    <p class="lead">
+        Как размер полосы влияет на количество кандидатов и время?
+        LSH режет 128-битную подпись на куски разной длины.
+    </p>
+    <button class="btn secondary" id="run-bench">Запустить бенчмарк</button>
+
+    <div id="bench-error" class="error hidden" style="margin-top: 10px;"></div>
+    <div id="bench-result" class="result hidden" style="margin-top: 15px;"></div>
+</section>
+
+<section class="section">
+    <h2>Что покажет результат</h2>
+    <ul>
+        <li><strong>Кандидатов</strong> — сколько пользователей LSH выбрал для проверки
+            (из ~5000). Это скорость.</li>
+        <li><strong>Время</strong> — сколько занял весь пайплайн (MinHash + LSH + точный Жаккар).</li>
+        <li><strong>Топ сходств</strong> — пользователи, у которых наибольший
+            коэффициент Жаккара (максимум 1.0 — полностью идентичные корзины).</li>
+    </ul>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/lsh.js') }}"></script>
+{% endblock %}

@@ -200,3 +200,34 @@ class BootstrapResponse(BaseModel):
     ci_high: float
     repeats: int
     elapsed_ms: float
+
+
+# ---------- LSH / MinHash ----------
+
+class LSHSearchRequest(BaseModel):
+    target_user: str
+
+
+class LSHSearchResponse(BaseModel):
+    target_user: str
+    candidates_found: int
+    elapsed_ms: float
+    results: list[LSHUserResult]
+
+
+class LSHBenchmarkRow(BaseModel):
+    num_perm: int       # <--- вместо width
+    bands: int
+    candidates: int
+    time_ms: float
+
+
+class LSHBenchmarkResponse(BaseModel):
+    target_user: str
+    results: list[LSHBenchmarkRow]
+
+
+class LSHUserResult(BaseModel):
+    user: str
+    jaccard: float
+    minhash_est: float  # <--- НОВОЕ
