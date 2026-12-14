@@ -11,6 +11,7 @@ from api import (
     graph_api,
     bootstrap_api,
     lsh_api,
+    anomaly_api,
 )
 from config import (
     BASE_DIR,
@@ -27,6 +28,7 @@ from pages import (
     graph_pages,
     bootstrap_pages,
     lsh_pages,
+    anomaly_pages,
 )
 from services import graph_service, hash_service, segment_service
 from services.state import state
@@ -88,6 +90,7 @@ app.include_router(segment_api.router)
 app.include_router(graph_api.router)
 app.include_router(bootstrap_api.router)
 app.include_router(lsh_api.router)
+app.include_router(anomaly_api.router)
 
 # HTML
 app.include_router(main_pages.router)
@@ -97,3 +100,4 @@ app.include_router(upload_pages.router)
 app.include_router(graph_pages.router)
 app.include_router(bootstrap_pages.router)
 app.include_router(lsh_pages.router)
+app.include_router(anomaly_pages.router)

@@ -25,3 +25,4 @@ Thumbs.db
 
 # Данные и кэш
 data/graph_cache.pkl
+data/uploads/

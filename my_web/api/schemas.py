@@ -231,3 +231,29 @@ class LSHUserResult(BaseModel):
     user: str
     jaccard: float
     minhash_est: float  # <--- НОВОЕ
+
+
+# ---------- Isolation Forest ----------
+
+class AnomalyPlotPoint(BaseModel):
+    x: float
+    y: float
+    anomaly: bool
+
+class AnomalyTopItem(BaseModel):
+    x: float
+    y: float
+    score: float
+
+class AnomalyResponse(BaseModel):
+    total_points: int
+    anomalies_found: int
+    elapsed_ms: float
+    col_x: str
+    col_y: str
+    plot_points: list[AnomalyPlotPoint]
+    top_anomalies: list[AnomalyTopItem]
+
+class AnomalyRequest(BaseModel):
+    col_x: str
+    col_y: str

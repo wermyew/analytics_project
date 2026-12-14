@@ -12,18 +12,22 @@ const benchError = document.getElementById("bench-error");
 // ---------------- Основной поиск ----------------
 
 function showError(msg) {
+    errorBox.style.display = "block";
     errorBox.textContent = msg;
     errorBox.classList.remove("hidden");
     resultBox.classList.add("hidden");
 }
 
 function hideError() {
+    errorBox.style.display = "none";
+    errorBox.textContent = "";
     errorBox.classList.add("hidden");
 }
 
 runBtn.addEventListener("click", async () => {
     hideError();
-    const targetUser = userInput.value.trim();
+    benchError.classList.add("hidden");
+    benchError.textContent = "";
 
     if (!targetUser) {
         showError("Введите ID пользователя");
@@ -102,7 +106,8 @@ runBtn.addEventListener("click", async () => {
 
 benchBtn.addEventListener("click", async () => {
     benchError.classList.add("hidden");
-    const targetUser = userInput.value.trim();
+    errorBox.classList.add("hidden");
+    errorBox.textContent = "";
 
     if (!targetUser) {
         benchError.textContent = "Введите ID пользователя";

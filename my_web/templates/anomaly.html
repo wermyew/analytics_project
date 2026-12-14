@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск аномалий (Isolation Forest) · ds_learning_site{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h1>Поиск аномалий (Isolation Forest)</h1>
+    <p class="lead">
+        Алгоритм ищет выбросы не по одному признаку (как IQR), а по их <strong>сочетанию</strong>.
+        Выберите две числовые колонки, и модель найдет заказы, которые выбиваются из общей картины.
+    </p>
+</section>
+
+<section class="section">
+    <div class="form-row">
+        <div class="form-field">
+            <label for="col-x">Признак X</label>
+            <select id="col-x">
+                {% for col in numeric_cols %}
+                <option value="{{ col }}" {% if col == 'quantity' %}selected{% endif %}>{{ col }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-field">
+            <label for="col-y">Признак Y</label>
+            <select id="col-y">
+                {% for col in numeric_cols %}
+                <option value="{{ col }}" {% if col == 'total' %}selected{% endif %}>{{ col }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="btn" id="run-anomaly">Найти аномалии</button>
+    </div>
+
+    <div id="anomaly-error" class="error hidden"></div>
+    
+    <div id="anomaly-result" class="result hidden" style="margin-top: 20px;">
+        <!-- Сюда будем рисовать график и таблицу -->
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<!-- Подключаем Plotly для графиков -->
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<script src="{{ url_for('static', path='js/anomaly.js') }}"></script>
+{% endblock %}

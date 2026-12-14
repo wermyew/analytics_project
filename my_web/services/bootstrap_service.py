@@ -13,7 +13,6 @@ def calculate_bootstrap_interval(
     repeats: int = 1000,
     seed: int = 42,
 ) -> dict:
-    # 1. Считаем сумму трат для каждого покупателя
     clean_df = df[[group_field, value_field]].dropna()
     user_totals = clean_df.groupby(group_field)[value_field].sum()
 
@@ -23,7 +22,6 @@ def calculate_bootstrap_interval(
     if len(x) < 2:
         raise ValueError("Недостаточно данных")
 
-    # 2. Простой Bootstrap (цикл)
     rng = np.random.default_rng(seed)
     n = len(x)
     results = []
@@ -38,7 +36,6 @@ def calculate_bootstrap_interval(
 
     boot_medians = np.array(results)
 
-    # 3. Результаты
     observed = float(np.median(x))
     mean_val = float(np.mean(x))
     low, high = np.percentile(boot_medians, [2.5, 97.5])
@@ -46,7 +43,7 @@ def calculate_bootstrap_interval(
     return {
         "units": int(n),                # сколько покупателей
         "observed_median": observed,    # медиана по исходным данным
-        "mean": mean_val,               # среднее (для сравнения)
+        "mean": mean_val,               # среднее
         "ci_low": float(low),           # нижняя граница (2.5%)
         "ci_high": float(high),         # верхняя граница (97.5%)
         "repeats": repeats,
