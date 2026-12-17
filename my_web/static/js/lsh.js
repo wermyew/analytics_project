@@ -9,8 +9,6 @@ const benchBtn = document.getElementById("run-bench");
 const benchResult = document.getElementById("bench-result");
 const benchError = document.getElementById("bench-error");
 
-// ---------------- Основной поиск ----------------
-
 function showError(msg) {
     errorBox.style.display = "block";
     errorBox.textContent = msg;
@@ -28,6 +26,8 @@ runBtn.addEventListener("click", async () => {
     hideError();
     benchError.classList.add("hidden");
     benchError.textContent = "";
+
+    const targetUser = userInput.value.trim();
 
     if (!targetUser) {
         showError("Введите ID пользователя");
@@ -59,7 +59,6 @@ runBtn.addEventListener("click", async () => {
             return;
         }
 
-        // Рендер таблицы с тремя колонками
         const rows = data.results.map(u => `
             <tr>
                 <td><strong>${u.user}</strong></td>
@@ -101,13 +100,12 @@ runBtn.addEventListener("click", async () => {
     }
 });
 
-
-// ---------------- Бенчмарк ----------------
-
 benchBtn.addEventListener("click", async () => {
     benchError.classList.add("hidden");
     errorBox.classList.add("hidden");
     errorBox.textContent = "";
+
+    const targetUser = userInput.value.trim();
 
     if (!targetUser) {
         benchError.textContent = "Введите ID пользователя";
